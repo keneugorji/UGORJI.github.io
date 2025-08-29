@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bestbrain</title>
+
+  <!-- Audio Player -->
+  <audio controls>
+    <source src="audio-file.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <style>
+    body {
+      background-image: url('witness.jpg.jpg');
+      background-repeat: repeat;
+      background-size: auto;
+      background-position: center;
+      margin: 0;
+    }
+
+    header, footer {
+      padding: 1rem;
+      text-align: center;
+    }
+
+    header {
+      background: black;
+      color: greenyellow;
+    }
+
+    .video-container {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    nav {
+      background: #333;
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: red;
+      color: gold;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+
+    section {
+      padding: 3rem;
+      text-align: center;
+      color: white;
+      min-height: 60vh;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px black;
+    }
+
+    .section-bg {
+      background-repeat: repeat;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .brain-img {
+      width: 180px;
+      border-radius: 50%;
+      border: 3px solid blue;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .brain-img:hover { transform: scale(1.1); }
+
+    .auth-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-box {
+      background: purple;
+      width: 400px;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      text-align: left;
+    }
+
+    .form-box h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: red;
+    }
+
+    .form-box label {
+      display: block;
+      margin: 0.5rem 0 0.2rem;
+      font-weight: bold;
+    }
+
+    .form-box input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .form-box button {
+      width: 100%;
+      padding: 0.7rem;
+      background: white;
+      color: purple;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .form-box button:hover {
+      background: darkblue;
+      transform: scale(1.05);
+    }
+
+    .switch-link {
+      text-align: center;
+      margin-top: 1rem;
+      color: blue;
+      cursor: pointer;
+    }
+
+    .error {
+      color: red;
+      text-align: center;
+      font-weight: bold;
+      margin-top: 0.5rem;
+    }
+
+    #website { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage" class="auth-container">
+    <div class="form-box">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <label for="loginUsername">Username</label>
+        <input type="text" id="loginUsername" required>
+
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" required>
+
+        <button type="submit">Login</button>
+        <p id="loginError" class="error"></p>
+      </form>
+      <p class="switch-link" onclick="showRegister()">Don’t have an account? Register</p>
+    </div>
+  </div>
+
+  <!-- REGISTER PAGE -->
+  <div id="registerPage" class="auth-container" style="display:none;">
+    <div class="form-box">
+      <h2>Register</h2>
+      <form id="registerForm">
+        <label for="regFullName">Full Name</label>
+        <input type="text" id="regFullName" required>
+
+        <label for="regEmail">Email</label>
+        <input type="email" id="regEmail" required>
+
+        <label for="regPhone">Phone Number</label>
+        <input type="tel" id="regPhone" required>
+
+        <label for="regUsername">Username</label>
+        <input type="text" id="regUsername" required>
+
+        <label for="regPassword">Password</label>
+        <input type="password" id="regPassword" required>
+
+        <label for="regConfirmPassword">Confirm Password</label>
+        <input type="password" id="regConfirmPassword" required>
+
+        <button type="submit">Register</button>
+        <p id="registerError" class="error"></p>
+      </form>
+      <p class="switch-link" onclick="showLogin()">Already have an account? Login</p>
+    </div>
+  </div>
+
+  <!-- MAIN WEBSITE -->
+  <div id="website">
+    <header>
+      <h1><b>WELCOME TO BEST BRAIN</b></h1>
+      <p>Web Creator</p>
+
+      <!-- YouTube Video -->
+      <div class="video-container">
+        <iframe 
+          width="560" 
+          height="315" 
+          src="https://www.youtube.com/embed/I-QfPUz1es8?si=foICXu2R1WeITPUR" 
+          title="YouTube video player" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          referrerpolicy="strict-origin-when-cross-origin" 
+          allowfullscreen>
+        </iframe>
+      </div>
+    </header>
+
+    <nav>
+      <a href="#about-me">About Me</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact Me</a>
+    </nav>
+
+    <section id="about-me" class="section-bg" style="background-image: url('about-bg.jpg');">
+      <h2>About Me</h2>
+      <p>Permit me to introduce myself: I am Ugorji Witness, presently a diligent and aspiring student in Senior Secondary One (SS1). My academic journey is currently in its formative stage, yet I have already cultivated a profound interest in two seemingly disparate yet deeply complementary disciplines—computer programming and musical artistry, specifically as a keyboardist. This duality of passions not only epitomizes my eclectic intellectual pursuits but also exemplifies my commitment to the harmonious integration of logic and creativity.
+
+As a nascent programmer, I find myself engrossed in the labyrinthine world of coding, where abstract algorithms and syntactical rigor converge to produce tangible digital artifacts. My engagement with programming, albeit at a junior level, is characterized by an insatiable curiosity and an unwavering resolve to master the foundational paradigms and intricate nuances of software development. I approach each programming challenge with methodical precision, employing critical thinking and analytical acumen to unravel complex problems. The realm of computer science, with its vast expanse encompassing diverse languages and frameworks, beckons me to delve deeper, fostering an environment of perpetual learning and intellectual growth.
+
+Concomitantly, my devotion to the keyboard transcends mere hobbyist enthusiasm; it constitutes a disciplined artistic endeavor that enriches my cognitive faculties and emotional expressiveness. The keyboard, with its intricate array of keys and harmonies, serves as an instrument through which I channel creativity, emotion, and aesthetic sensibility. Through diligent practice and exploration of multifarious musical genres, I endeavor to refine my technique and cultivate a nuanced appreciation of musical theory and performance. This dual engagement with music and programming fortifies my capacity for multitasking and enhances my dexterity, both mentally and physically.
+
+In the academic arena, I conscientiously strive to balance my scholastic obligations with these extracurricular passions. Recognizing the exigency of a robust educational foundation, I am particularly assiduous in subjects such as Mathematics and Computer Science, which underpin my programming ambitions. My academic philosophy is predicated upon the conviction that knowledge acquisition, when coupled with practical application, engenders not only intellectual competence but also the fortitude necessary for future endeavors.
+
+My aspirations extend beyond mere academic excellence. I am driven by a vision to harness the synergies between technology and art, thereby contributing innovatively to fields that amalgamate these disciplines. I envision myself advancing to higher echelons of programming expertise, while simultaneously evolving as a consummate musician capable of inspiring others through melodic expression.
+
+In summation, I, Ugorji Witness, am an industrious, intellectually curious, and creatively inclined individual whose formative years are dedicated to the rigorous pursuit of knowledge and skill acquisition. I am steadfast in my resolve to transcend the limitations of my current experience, embracing the challenges and opportunities that lie ahead with unwavering enthusiasm and a spirit of perseverance.</p>
+    </section>
+
+    <section id="services" class="section-bg" style="background-image: url('services-bg.jpg');">
+      <h2>Our Services</h2>
+      <p>BestBrain Funi Tech: Integrative Design Paradigms at the Confluence of Ergonomic Ingenuity and Technological Sophistication
+
+In the rapidly evolving landscape of twenty-first-century commercial innovation, wherein interdisciplinary convergence is no longer an ancillary asset but rather an indispensable imperative, BestBrain Funi Tech emerges not merely as a participant in the market of integrated living solutions but as a vanguard of transformational synergy between artisanal furniture craftsmanship and advanced technological interfacing. Our enterprise—founded upon the guiding tenets of ergonomic intelligence, sustainability-oriented design, and human-centric technological adaptation—serves as a paradigmatic exemplar of how aesthetics and utility may coalesce into a seamless, functionally dynamic whole.
+
+At its core, the service portfolio of BestBrain Funi Tech extends well beyond the traditional demarcations of either the furniture or technology sectors, encompassing instead a holistic suite of custom-tailored solutions wherein embedded smart systems are harmoniously interwoven with modular, eco-conscious furniture architecture. This synthesis engenders an environment wherein the physical and digital realms no longer exist in disparate silos but are intricately fused to enhance spatial utility, cognitive engagement, and operational efficiency within residential, corporate, and institutional contexts alike.
+
+Our multidisciplinary design philosophy is predicated upon a nuanced understanding of anthropometric variability and biomechanical optimization, thereby ensuring that every physical artifact we produce—be it an AI-integrated sit-stand desk, a voice-responsive lighting array embedded within cabinetry, or a thermal-regulated relaxation pod—is calibrated to foster both physiological wellness and psychological resilience. Insofar as user interactivity remains a central axis of our innovation matrix, we deploy proprietary firmware alongside cloud-synchronized algorithms that adapt in real-time to the behavioral rhythms and environmental preferences of the end user.
+
+In addition to our product offerings, BestBrain Funi Tech distinguishes itself through a suite of auxiliary services that include, but are not limited to: spatial diagnostics and consultation via augmented reality modeling; post-installation analytics for usage optimization; and scalable integration frameworks compatible with existing IoT ecosystems and proprietary enterprise resource planning (ERP) infrastructures. Our commitment to interoperability and modular upgradeability ensures that clients are never constrained by obsolescence but are instead empowered by continuous adaptability.
+
+It is, therefore, within this context of cross-domain fluency and relentless innovation that BestBrain Funi Tech asserts its position not as a conventional vendor of goods but as an architectural thought partner—co-authoring with our clientele the spatial and technological narratives of their most ambitious futures.</p>
+    </section>
+
+    <section id="contact" class="section-bg" style="background-image: url('contact-bg.jpg');">
+      <h2>Contact Me</h2>
+      <p>Email: info@bestbraingarage.com<br>Primary Phone Number: 08066583750 WhatsApp Number: 09032529115</p>
+    </section>
+
+    <footer>
+      <p><b>2025 Bestbrain Garage Doors</b></p>
+    </footer>
+  </div>
+
+  <script>
+    function showRegister() {
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("registerPage").style.display = "flex";
+    }
+
+    function showLogin() {
+      document.getElementById("registerPage").style.display = "none";
+      document.getElementById("loginPage").style.display = "flex";
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let fullName = document.getElementById("regFullName").value;
+      let email = document.getElementById("regEmail").value;
+      let phone = document.getElementById("regPhone").value;
+      let username = document.getElementById("regUsername").value;
+      let password = document.getElementById("regPassword").value;
+      let confirmPassword = document.getElementById("regConfirmPassword").value;
+      let errorMsg = document.getElementById("registerError");
+
+      if (password !== confirmPassword) {
+        errorMsg.textContent = "⚠️ Passwords do not match!";
+        return;
+      }
+
+      if (localStorage.getItem(username)) {
+        errorMsg.textContent = "⚠️ Username already exists!";
+      } else {
+        let userData = { fullName, email, phone, username, password };
+        localStorage.setItem(username, JSON.stringify(userData));
+        alert("✅ Registration successful! You can login now.");
+        showLogin();
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let username = document.getElementById("loginUsername").value;
+      let password = document.getElementById("loginPassword").value;
+      let errorMsg = document.getElementById("loginError");
+
+      let userData = JSON.parse(localStorage.getItem(username));
+
+      if (userData && userData.password === password) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("website").style.display = "block";
+      } else {
+        errorMsg.textContent = "❌ Invalid username or password!";
+      }
+    });
+  </script>
+
+</body>
+</html>
